@@ -7,10 +7,17 @@
 <meta name="description" content="Reelmind is the AI content director for SaaS and D2C brands. It plans the ideas, writes the scripts and produces the videos.">
 <meta name="theme-color" content="#060608">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;0,900;1,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- hero image first: it is the first thing people see -->
+<link rel="preload" as="image" href="media/f/52055.webp" fetchpriority="high">
+<!-- fonts load without blocking the first paint -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;0,900;1,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;0,900;1,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <script>
   document.documentElement.classList.add("js");
-  try{ if(!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro"); }catch(e){}
+  /* LITE = data saver or a 2G/3G connection: posters instead of moving video, no intro */
+  var C=navigator.connection||{};window.LITE=!!(C.saveData||/(^|-)(2g|3g)$/.test(C.effectiveType||""));
+  try{ if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!LITE&&!sessionStorage.getItem("rm-intro")) document.documentElement.classList.add("intro"); }catch(e){}
 </script>
 <style>
 /* Layout: a film set at night. Full-bleed footage, viewfinder HUD, a pinned edit timeline, a screenplay console.
@@ -38,7 +45,8 @@ video{display:block}
 a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
 
 /* grain + cursor */
-.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.08;animation:grain 1s steps(6) infinite}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.08;animation:grain 1s steps(6) infinite;will-change:transform}
+@media (pointer:coarse){.grain{animation:none}}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 .cur,.ring{position:fixed;left:0;top:0;z-index:100;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
 .cur{width:7px;height:7px;background:var(--fg);mix-blend-mode:difference}
@@ -221,7 +229,7 @@ html.intro .loader{display:grid}
 .col{display:flex;flex-direction:column;gap:12px;animation:up 40s linear infinite}
 .col:nth-child(even){animation-direction:reverse;animation-duration:48s}
 .col .v{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#111}
-.col video{width:100%;height:100%;object-fit:cover}
+.col video,.col img{display:block;width:100%;height:100%;object-fit:cover}
 @keyframes up{to{transform:translateY(-50%)}}
 .fin::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 55% at 50% 50%,rgba(6,6,8,.82),rgba(6,6,8,.4) 70%,rgba(6,6,8,.9))}
 .fin .c{position:relative;z-index:2;display:grid;justify-items:center;gap:26px;padding:20px}
@@ -277,7 +285,7 @@ footer{padding-block:60px 30px;overflow:hidden}
 
 <main id="top">
 <section class="hero gut" data-cursor="play">
-  <video class="bgv" src="media/52055.mp4" poster="media/52055.jpg" autoplay muted loop playsinline></video>
+  <video class="bgv" poster="media/f/52055.webp" autoplay muted loop playsinline preload="auto"><source src="media/s/52055.mp4" type="video/mp4" media="(max-width:700px)"><source src="media/f/52055.mp4" type="video/mp4"></video>
   <div class="shade"></div>
   <div class="vf" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="hud tl mono" aria-hidden="true"><i class="r"></i>REC <span id="htc">00:00:00:00</span></div>
@@ -300,7 +308,7 @@ footer{padding-block:60px 30px;overflow:hidden}
 </section>
 
 <section class="vt" aria-label="Directed">
-  <video data-src="media/33906.mp4" poster="media/33906.jpg" muted loop playsinline></video>
+  <video data-tier="f" data-id="33906" muted loop playsinline preload="none"></video>
   <div class="mask" aria-hidden="true">Directed</div>
   <div class="under gut">
     <h3>Generators make clips. <em>A director decides what to make, why, and for whom.</em></h3>
@@ -341,8 +349,8 @@ footer{padding-block:60px 30px;overflow:hidden}
 </section>
 
 <section class="aud gut" aria-label="Who it's for">
-  <div class="ap" data-cursor="play"><video data-src="media/4898.mp4" poster="media/4898.jpg" muted loop playsinline></video><span class="mono">For SaaS</span><h3>Show the product. <em>Keep the team building.</em></h3><ul><li>Feature demos</li><li>Founder stories</li><li>Launch clips</li></ul></div>
-  <div class="ap" data-cursor="play"><video data-src="media/4637.mp4" poster="media/4637.jpg" muted loop playsinline></video><span class="mono">For D2C</span><h3>Test more angles. <em>Find the winners.</em></h3><ul><li>Product heroes</li><li>UGC</li><li>Routines</li></ul></div>
+  <div class="ap" data-cursor="play"><video data-tier="f" data-id="4898" muted loop playsinline preload="none"></video><span class="mono">For SaaS</span><h3>Show the product. <em>Keep the team building.</em></h3><ul><li>Feature demos</li><li>Founder stories</li><li>Launch clips</li></ul></div>
+  <div class="ap" data-cursor="play"><video data-tier="f" data-id="4637" muted loop playsinline preload="none"></video><span class="mono">For D2C</span><h3>Test more angles. <em>Find the winners.</em></h3><ul><li>Product heroes</li><li>UGC</li><li>Routines</li></ul></div>
 </section>
 
 <section class="faq gut" id="faq">
@@ -374,17 +382,23 @@ var BOOK_URL = "";        // e.g. "https://calendly.com/your-name/intro"
 var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 var fine = matchMedia("(pointer:fine)").matches;
 function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
-function vtag(id,extra){return '<video data-src="media/'+id+'.mp4" poster="media/'+id+'.jpg" muted loop playsinline preload="none"'+(extra||'')+'></video>';}
+/* Media tiers: f = 960px (big screens), s = 640px wall tiles (and every big video on phones),
+   v = 9:16 crops for vertical cards, t = tiny marquee pills. Posters: p = 16:9 WebP, pv = 9:16 WebP. */
+var NARROW = matchMedia("(max-width:700px)").matches;
+var LITE = !!window.LITE;
+function vtag(id,tier,vert){return '<video data-tier="'+tier+'" data-id="'+id+'"'+(vert?' data-vert="1"':'')+' muted loop playsinline preload="none"></video>';}
+function vsrc(v){var t=v.dataset.tier;if(t==="f"&&NARROW)t="s";return "media/"+t+"/"+v.dataset.id+".mp4";}
+function poster(v){if(v.dataset.tier==="t"||v.getAttribute("poster"))return;v.poster="media/"+(v.dataset.vert?"pv":"p")+"/"+v.dataset.id+".webp";}
 function tc(f){var fr=f%25,s=Math.floor(f/25),p=function(n){return (n<10?"0":"")+n;};return "00:"+p(Math.floor(s/60)%60)+":"+p(s%60)+":"+p(fr);}
 
 /* ---------- build: zoom wall ---------- */
 var ZW=[43178,52046,20766,42586,43190, 33899,452,49231,4637,16189, 34611,236,2865,41859,52055];
-document.getElementById("zgrid").innerHTML=ZW.map(function(id,i){return '<div class="zt'+(i===7?' c':'')+'">'+vtag(id)+'</div>';}).join("");
+document.getElementById("zgrid").innerHTML=ZW.map(function(id,i){return '<div class="zt'+(i===7?' c':'')+'">'+vtag(id,i===7?"f":"s")+'</div>';}).join("");
 
 /* ---------- build: marquee ---------- */
 (function(){
   var W=[["Hooks",51185],["UGC",52079],["<em>Product heroes</em>",50800],["Routines",51187],["<em>Before &amp; afters</em>",51184],["Founder stories",49939],["<em>Lookbooks</em>",52278],["Recipes",40534]];
-  var h=W.map(function(w){return '<span class="item">'+w[0]+' <span class="pillv">'+vtag(w[1])+'</span></span>';}).join("");
+  var h=W.map(function(w){return '<span class="item">'+w[0]+' <span class="pillv">'+vtag(w[1],"t")+'</span></span>';}).join("");
   document.getElementById("mq").innerHTML=h+h;
 })();
 
@@ -399,18 +413,19 @@ var STEPS=[
 ];
 (function(){
   var mon=document.getElementById("monitor");
-  STEPS.forEach(function(s,i){var v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="none";v.poster="media/"+s.id+".jpg";v.dataset.src="media/"+s.id+".mp4";v.dataset.mon=i;mon.insertBefore(v,mon.firstChild);});
-  document.getElementById("lv").innerHTML=STEPS.map(function(s,i){return '<div class="clip" style="flex:'+s.w+';background-image:url(media/'+s.id+'.jpg)"><span>'+(i+1)+' '+esc(s.name.toUpperCase())+'</span></div>';}).join("");
+  STEPS.forEach(function(s,i){var v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="none";v.dataset.tier="f";v.dataset.id=s.id;v.dataset.mon=i;mon.insertBefore(v,mon.firstChild);});
+  /* timeline thumbnails get their image only when the section is near (see "near" below) */
+  document.getElementById("lv").innerHTML=STEPS.map(function(s,i){return '<div class="clip" style="flex:'+s.w+'" data-bg="media/p/'+s.id+'.webp"><span>'+(i+1)+' '+esc(s.name.toUpperCase())+'</span></div>';}).join("");
   document.getElementById("lt").innerHTML=STEPS.map(function(s){return '<div class="cap" style="flex:'+s.w+'">'+esc(s.cap)+'</div>';}).join("");
   document.getElementById("nprog").innerHTML=STEPS.map(function(){return "<i></i>";}).join("");
   var r="";for(var k=0;k<=6;k++)r+="<span>"+tc(k*25*5).slice(3)+"</span>";document.getElementById("ruler").innerHTML=r;
   var p="";for(var x=0;x<600;x+=3){var a=Math.abs(Math.sin(x*.05)*Math.sin(x*.013)*13)+Math.random()*3+1;p+='<rect x="'+x+'" y="'+(15-a)+'" width="2" height="'+(a*2)+'" fill="rgba(243,240,234,.35)"/>';}
   document.getElementById("wave").innerHTML=p;
 })();
-var curStep=-1;
+var curStep=-1,editNear=false;
 function setStep(k){
   if(k===curStep)return;curStep=k;var s=STEPS[k];
-  [].forEach.call(document.querySelectorAll("#monitor video"),function(v){var on=+v.dataset.mon===k;v.classList.toggle("on",on);if(on){load(v);v.play().catch(function(){});}else v.pause();});
+  [].forEach.call(document.querySelectorAll("#monitor video"),function(v){var on=+v.dataset.mon===k;v.classList.toggle("on",on);if(on&&editNear){play(v);}else v.pause();});
   [].forEach.call(document.querySelectorAll("#lv .clip"),function(c,i){c.classList.toggle("on",i===k);});
   [].forEach.call(document.querySelectorAll("#lt .cap"),function(c,i){c.classList.toggle("on",i===k);});
   [].forEach.call(document.querySelectorAll("#nprog i"),function(c,i){c.classList.toggle("on",i<=k);});
@@ -434,7 +449,7 @@ setPlayhead(0);
   var F=[[52079,"UGC","Day 1 vs day 30.","Trust"],[51185,"Product hero","Glow in ten seconds.","Desire"],[51187,"Routine","My 3-step night routine.","Habit"],[51184,"Before & after","Puffy eyes? Five minutes.","Proof"],
          [49939,"Founder POV","We cut onboarding to 2 minutes.","Story"],[44739,"Feature demo","Sign anything in one tap.","Clarity"],[52278,"Lookbook","The red boots drop.","Style"],[41865,"Texture","Pulled at 7 a.m.","Craving"],[49093,"Trend","POV: summer starts now.","Reach"],[40534,"Recipe","One tomato, three ways.","Utility"]];
   document.getElementById("ftrack").insertAdjacentHTML("beforeend",F.map(function(f,i){
-    return '<div class="fc"><div class="v" data-cursor="play">'+vtag(f[0])+'<span class="tag mono">'+esc(f[3])+'</span><div class="hook">'+esc(f[2])+'</div></div><div class="meta"><h3>'+esc(f[1])+'</h3><span class="mono muted">'+tc((i+1)*25*3+7).slice(6)+'</span></div></div>';}).join(""));
+    return '<div class="fc"><div class="v" data-cursor="play">'+vtag(f[0],"v",1)+'<span class="tag mono">'+esc(f[3])+'</span><div class="hook">'+esc(f[2])+'</div></div><div class="meta"><h3>'+esc(f[1])+'</h3><span class="mono muted">'+tc((i+1)*25*3+7).slice(6)+'</span></div></div>';}).join(""));
 })();
 
 /* ---------- build: screenplay ---------- */
@@ -456,7 +471,7 @@ var typeTimer=null;
 function showBrand(i){
   var b=BR[i];
   [].forEach.call(document.querySelectorAll("#tabs .tab"),function(t,j){t.setAttribute("aria-pressed",j===i?"true":"false");});
-  document.getElementById("takes").innerHTML=b.takes.map(function(t,j){return '<div class="take"><div class="v" data-cursor="play">'+vtag(t[0])+'<span class="tag mono">Take '+(j+1)+'</span></div><b>'+esc(t[2])+'</b><span>'+esc(t[1])+'</span></div>';}).join("");
+  document.getElementById("takes").innerHTML=b.takes.map(function(t,j){return '<div class="take"><div class="v" data-cursor="play">'+vtag(t[0],"v",1)+'<span class="tag mono">Take '+(j+1)+'</span></div><b>'+esc(t[2])+'</b><span>'+esc(t[1])+'</span></div>';}).join("");
   observe(document.getElementById("takes"));
   var page=document.getElementById("page");
   var html='<div class="ttl">'+esc(b.title)+'</div><div class="meta">'+esc(b.meta)+'</div><div>FADE IN:</div>';
@@ -480,15 +495,24 @@ function showBrand(i){
 /* ---------- build: final columns ---------- */
 (function(){
   var C=[[51185,52278,41865,49093],[52079,51184,40534,49939],[50800,51187,26110,51275],[44739,42944,50438,51252],[49093,51185,52079,52278]];
-  document.getElementById("cols").innerHTML=C.map(function(c){var h=c.map(function(id){return '<div class="v">'+vtag(id)+'</div>';}).join("");return '<div class="col">'+h+h+'</div>';}).join("");
+  /* a background wall: on phones and slow connections it is still images (40 moving videos is too much for a phone) */
+  var still=NARROW||LITE||!matchMedia("(pointer:fine)").matches;
+  document.getElementById("cols").innerHTML=C.map(function(c){var h=c.map(function(id){return '<div class="v">'+(still?'<img src="media/pv/'+id+'.webp" alt="" loading="lazy" decoding="async" width="304" height="540">':vtag(id,"v",1))+'</div>';}).join("");return '<div class="col">'+h+h+'</div>';}).join("");
 })();
 
-/* ---------- lazy video ---------- */
-function load(v){if(v.dataset.src&&!v.getAttribute("src")){v.src=v.dataset.src;}}
+/* ---------- lazy media ----------
+   Two distances: posters (tiny WebP) attach ~1.5 screens ahead, video files load only ~300px ahead,
+   and every video pauses the moment it leaves the screen. Nothing below the fold loads at start. */
+function load(v){if(!v.getAttribute("src")){v.src=vsrc(v);}}
+function play(v){if(LITE)return;load(v);var p=v.play();if(p&&p.catch)p.catch(function(){});}
+var near=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;
+  if(t.tagName==="VIDEO")poster(t);
+  else if(t.id==="edit"){editNear=true;[].forEach.call(t.querySelectorAll("[data-bg]"),function(c){c.style.backgroundImage="url("+c.dataset.bg+")";});var k=curStep;curStep=-1;setStep(k<0?0:k);}
+  near.unobserve(t);});},{rootMargin:"150% 100%"});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(v.closest("#monitor"))return;
-  if(e.isIntersecting){load(v);v.play().catch(function(){});}else{v.pause();}});},{rootMargin:"300px 0px"});
-function observe(root){[].forEach.call(root.querySelectorAll("video[data-src]"),function(v){io.observe(v);});}
-observe(document);
+  if(e.isIntersecting)play(v);else if(!v.paused)v.pause();});},{rootMargin:"40px 300px"});
+function observe(root){[].forEach.call(root.querySelectorAll("video[data-id]"),function(v){near.observe(v);io.observe(v);});}
+observe(document);near.observe(document.getElementById("edit"));
 showBrand(0);
 
 /* ---------- grain ---------- */
@@ -512,8 +536,14 @@ if(hasG&&window.Lenis&&!reduce){
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var id=a.getAttribute("href");if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:0});}});});
 }
 
-/* hero timecode */
-(function(){var el=document.getElementById("htc"),t0=performance.now();function f(){el.textContent=tc(Math.floor((performance.now()-t0)/40));requestAnimationFrame(f);}if(!reduce)f();})();
+/* only animate what is on screen: hero timecode and marquee stop when scrolled away */
+var onScreen={};
+var vis=new IntersectionObserver(function(es){es.forEach(function(e){onScreen[e.target.dataset.watch]=e.isIntersecting;});});
+document.querySelector(".hero").dataset.watch="hero";document.querySelector(".mq").dataset.watch="mq";
+vis.observe(document.querySelector(".hero"));vis.observe(document.querySelector(".mq"));
+
+/* hero timecode: text changes 25 times a second, only while the hero is visible */
+(function(){var el=document.getElementById("htc"),t0=performance.now(),last=-1;function f(){if(onScreen.hero!==false){var n=Math.floor((performance.now()-t0)/40);if(n!==last){last=n;el.textContent=tc(n);}}requestAnimationFrame(f);}if(!reduce)f();})();
 
 /* cursor */
 (function(){if(!fine)return;var c=document.getElementById("cur"),r=document.getElementById("ring"),mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
@@ -528,14 +558,15 @@ if(hasG&&window.Lenis&&!reduce){
 
 /* marquee with scroll velocity */
 (function(){var tr=document.getElementById("mq"),x=0,vel=0,last=scrollY;
-  function step(){var y=scrollY;vel=vel*.9+(y-last)*.1;last=y;if(!reduce){x-=0.6+Math.abs(vel)*.35;var w=tr.scrollWidth/2;if(-x>=w)x+=w;tr.style.transform="translateX("+x+"px)";}requestAnimationFrame(step);}step();})();
+  function step(){var y=scrollY;vel=vel*.9+(y-last)*.1;last=y;if(!reduce&&onScreen.mq){x-=0.6+Math.abs(vel)*.35;var w=tr.scrollWidth/2;if(-x>=w)x+=w;tr.style.transform="translateX("+x+"px)";}requestAnimationFrame(step);}step();})();
 
 function intro(done){
   var L=document.getElementById("loader");
   if(!document.documentElement.classList.contains("intro")||!hasG){done();return;}
   if(lenis)lenis.stop();
+  try{sessionStorage.setItem("rm-intro","1");}catch(e){} /* the intro plays once per visit, not on every reload */
   var fr=document.getElementById("lframe"),ids=[43178,33899,49231,34611,16189,4637,2865,52055];
-  fr.innerHTML=ids.map(function(id){return '<img src="media/'+id+'.jpg" alt="">';}).join("");
+  fr.innerHTML=ids.map(function(id){return '<img src="media/p/'+id+'.webp" alt="" decoding="async">';}).join("");
   var imgs=fr.querySelectorAll("img"),i=0,f=0,tcEl=document.getElementById("ltc"),sc=document.getElementById("lscene");
   var cut=setInterval(function(){imgs.forEach(function(im,j){im.classList.toggle("on",j===i);});sc.textContent=("0"+(i+1)).slice(-2);i++;if(i>=imgs.length){clearInterval(cut);finish();}},240);
   var tick=setInterval(function(){f+=3;tcEl.textContent=tc(f);},40);
@@ -594,6 +625,8 @@ if(!hasG||reduce){var k=0;setInterval(function(){k=(k+1)%STEPS.length;var acc=0;
 
 intro(function(d){heroIn(d);});
 addEventListener("load",function(){if(hasG)ScrollTrigger.refresh();});
+/* fonts arrive after first paint now, so re-measure the pinned sections once they do */
+if(document.fonts&&hasG)document.fonts.ready.then(function(){ScrollTrigger.refresh();});
 </script>
 </body>
 </html>
